@@ -1,0 +1,204 @@
+/* Contact page background */
+.contact-page {
+    min-height: 100vh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 45px 30px 100px;
+    background-color: #faf7ee;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 248, 235, 0.15),
+            rgba(255, 248, 235, 0.15)
+        ),
+        url("/contact-background.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #38271c;
+}
+
+/* Contact page header */
+.contact-page .contact-header {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 40px;
+    padding: 20px;
+    background: rgba(250, 247, 238, 0.90);
+    border-radius: 20px;
+}
+
+.contact-page .contact-header h1 {
+    color: #38271c;
+    font-size: 2.8rem;
+    margin: 0 0 15px;
+}
+
+.contact-page .contact-header p {
+    color: #563c2c;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Arrange team members in a grid */
+.contact-page .contact-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Individual contact cards */
+.contact-page .contact-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 0;
+    padding: 30px 15px;
+    background: rgba(250, 247, 238, 0.95);
+    border: 1px solid #d4bfa2;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(56, 39, 28, 0.10);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* Highlight the selected contact card */
+.contact-page .contact-member:hover,
+.contact-page .contact-member:focus-within {
+    transform: translateY(-5px);
+    border-color: #b79565;
+    box-shadow: 0 12px 25px rgba(56, 39, 28, 0.20);
+}
+
+/* Circular profile initials */
+.contact-page .contact-avatar {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee1cc;
+    border: 2px solid #c7aa80;
+    border-radius: 50%;
+    color: #563c2c;
+    font-size: 1.8rem;
+    font-weight: bold;
+    transition: transform 0.5s ease;
+}
+
+/* Animate the icon when hovering over a contact */
+.contact-page .contact-member:hover .contact-avatar,
+.contact-page .contact-member:focus-within .contact-avatar {
+    animation: contactFloat 3s ease-in-out infinite;
+}
+
+/* Floating and expanding animation */
+@keyframes contactFloat {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-12px) scale(1.15);
+    }
+}
+
+/* Organize contact information */
+.contact-page .contact-details {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+}
+
+/* Team member names */
+.contact-page .contact-details h2 {
+    color: #38271c;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 20px 0 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Professional developer titles */
+.contact-page .contact-role {
+    background: #eee1cc;
+    color: #563c2c;
+    padding: 10px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Team member email addresses */
+.contact-page .contact-email {
+    color: #563c2c;
+    font-size: 0.85rem;
+    margin: 15px 0 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Email button */
+.contact-page .contact-button {
+    display: inline-block;
+    margin-top: auto;
+    padding: 10px 25px;
+    background: #f0dfce;
+    color: #563c2c;
+    border: 1px solid #d4bfa2;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+/* Email button hover effect */
+.contact-page .contact-button:hover {
+    background: #dfc8a5;
+    color: #38271c;
+}
+
+/* Keyboard accessibility */
+.contact-page .contact-button:focus-visible {
+    outline: 3px solid #79573b;
+    outline-offset: 3px;
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+    .contact-page .contact-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    .contact-page {
+        padding: 25px 15px 50px;
+    }
+
+    .contact-page .contact-header h1 {
+        font-size: 2rem;
+    }
+
+    .contact-page .contact-list {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+}
+
+/* Accessibility for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .contact-page .contact-member,
+    .contact-page .contact-avatar,
+    .contact-page .contact-button {
+        animation: none;
+        transition: none;
+        transform: none;
+    }
+}

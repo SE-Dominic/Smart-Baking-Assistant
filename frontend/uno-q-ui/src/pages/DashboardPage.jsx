@@ -127,7 +127,10 @@ export default function DashboardPage() {
 
     return (
         <>
-            <nav className="main-nav-bar">
+         {/*}I commented out the original navigation bar
+          because all pages now share the same navigation
+          component from Navbar.jsx.
+           <nav className="main-nav-bar"> // 
                 <h2>Smart Baking App</h2>
                 <ul>
                     <li><Link to="/recipe">Recipes</Link></li>
@@ -146,7 +149,7 @@ export default function DashboardPage() {
                         <path d="M5.5 20c.5-3.5 2.8-5.5 6.5-5.5s6 2 6.5 5.5" />
                     </svg>
                 </button>
-            </nav>
+    </nav> */}
             <button id="startRecipe" onClick={() => navigate("/recipeProcessPage")}>Start Cooking</button>
             <h3>Popular Recipes</h3>
             <div id="mostRecentRecipes">
