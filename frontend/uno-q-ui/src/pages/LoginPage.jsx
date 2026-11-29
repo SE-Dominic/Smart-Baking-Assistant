@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./LoginPage.css";
+import { supabase } from "../lib/supabaseClient";  //To use supabase auth login to save passwords.
+
 
 export default function LoginPage() {
   // "login" or "signup" — the same form handles both
@@ -14,12 +16,22 @@ export default function LoginPage() {
 
   const isLogin = mode === "login";
 
-  function handleSubmit(event) {
+  //Function for user to sign in or log in to their account utilizing the supabase auth functionality.
+
+  async function handleSubmit(event) {
     // stop the browser from reloading the page when the form is sent
     event.preventDefault();
+    setMessage("");
 
-    // TODO (Step 5): send email + password to Supabase here
-    setMessage(isLogin ? "Logging in..." : "Creating account...");
+    if (isLogin) {
+      // Checking password and email with supabase auth.
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      setMessage(error ? error.message : `Welcome back, ${data.user.email}!`);
+    } else {
+      // Creates a new user with supabase auth.
+      const { error } = await supabase.auth.signUp({ email, password });
+      setMessage(error ? error.message : "Account created! Check your email to confirm.");
+    }
   }
 
   function switchMode() {
