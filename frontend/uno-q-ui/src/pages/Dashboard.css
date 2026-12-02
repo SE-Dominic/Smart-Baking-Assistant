@@ -44,32 +44,6 @@
     outline-offset: 3px;
 }
 
-.profile-button {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    place-items: center;
-    margin-left: auto;
-    padding: 7px;
-    border: 1px solid #dec9ac;
-    border-radius: 50%;
-    color: #8c6748;
-    background: #f4e8d4;
-    font: inherit;
-    cursor: not-allowed;
-    opacity: 1;
-}
-
-.profile-button svg {
-    width: 100%;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 1.7;
-}
-
 #startRecipe {
     display: block;
     margin: 34px 0 24px;

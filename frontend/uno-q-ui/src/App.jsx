@@ -5,6 +5,7 @@ import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import DashboardPage from "./pages/DashboardPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
+import ProfilePage from "./pages/ProfilePage";
 
 export default function App() {
   const [sensor, setSensor] = useState(null);
@@ -50,6 +51,15 @@ export default function App() {
 
   return (
     <HashRouter>
+      <main style={{ padding: 24, fontFamily: "sans-serif" }}>
+        <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Routes>
+
+      </main>
       <nav style={{
         display: "flex",
         justifyContent: "center",
