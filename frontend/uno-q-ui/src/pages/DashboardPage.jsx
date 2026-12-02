@@ -3,11 +3,9 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 import "./Dashboard.css";
-import {
-    getPopularRecipes,
-    getRecipeById,
-    fetchLikedRecipeDtos
-} from "../recipeapi";
+import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../recipeapi";
+import { Link } from 'react-router-dom';
+import ProfileMenu from "./ProfileMenu";
 
 
 // Placeholder cards for upcoming or empty recipe sections
@@ -258,6 +256,7 @@ export default function DashboardPage() {
                     </svg>
                 </button>
 
+                <ProfileMenu />
             </nav>
 
 
