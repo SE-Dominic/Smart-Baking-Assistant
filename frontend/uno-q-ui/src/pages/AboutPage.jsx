@@ -1,6 +1,6 @@
 import React from "react";
 import "./About.css";
-
+import NavBarComponent from "../components/NavBarComponent";
 // Replace the placeholder values when you have the real info
 const TEAM_MEMBERS = [
     { id: 1, name: "Jose Bianchi", role: "Hardware Specialist", image: "", bio: "Short description goes here." },
@@ -13,6 +13,7 @@ const TEAM_MEMBERS = [
 export default function AboutPage() {
     return (
         <>
+            <NavBarComponent />
             <section id="about-project">
                 <h1>About Smart Baking Assistant</h1>
                 <p>

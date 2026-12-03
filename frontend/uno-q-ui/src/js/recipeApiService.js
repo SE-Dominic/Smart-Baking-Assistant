@@ -1,14 +1,13 @@
 import ApiService from "./apiServiceBaseClass.js";
 
 class RecipeApiService extends ApiService {
-    async getPopularRecipes() {
+    async getPopularRecipes() { //populate an arrow with 4 api calls for random recipes
         const requests = Array.from({ length: 4 }, async () => {
-            const response = await fetch(`${this.getURL()}/random.php`);
+            const response = await fetch(`${this.getURL()}/random.php`); //make api call
             if (!response.ok) {
                 throw new Error(`Recipe request failed with status ${response.status}`);
             }
-
-            const data = await response.json();
+            const data = await response.json(); //format data to json
             const recipe = data.meals?.[0];
             if (!recipe) {
                 throw new Error("Recipe API returned no recipe");
@@ -23,7 +22,7 @@ class RecipeApiService extends ApiService {
             throw new Error(`Recipe lookup failed with status ${res.status}`);
         }
         const data = await res.json(); //format to json type
-        const meal = data.meals?.[0];
+        const meal = data.meals?.[0]; //will return undefined if 0 index from data is not available
         if (!meal) return null;
         return meal;
     }

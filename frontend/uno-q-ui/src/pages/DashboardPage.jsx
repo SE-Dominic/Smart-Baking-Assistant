@@ -1,11 +1,10 @@
 
 import React, { useEffect, useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import "./Dashboard.css";
 import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../js/recipeapi.js";
-import ProfileMenu from "./ProfileMenu";
-
+import NavBarComponent from "../components/NavBarComponent.jsx";
 
 // Placeholder cards for upcoming or empty recipe sections
 function RecipePlaceholders({ message }) {
@@ -88,7 +87,7 @@ export default function DashboardPage() {
     useEffect(() => {
         let isMounted = true;
 
-        getPopularRecipes()
+        getPopularRecipes() //api call from recipe api
             .then((recipes) => {
                 if (isMounted) {
                     setPopularRecipes(recipes);
@@ -223,28 +222,7 @@ export default function DashboardPage() {
         <div className="app-shell dashboard-page">
 
             {/* Navigation Bar */}
-
-            <nav className="main-nav-bar">
-
-                <h2>Smart Baking App</h2>
-
-                <ul>
-                    <li>
-                        <Link to="/recipe">Recipes</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/about">About</Link>
-                    </li>
-
-                    <li>
-                        <Link to="/contact">Contact</Link>
-                    </li>
-                </ul>
-
-                <ProfileMenu />
-            </nav>
-
+            <NavBarComponent />
 
             <main className="dashboard-content">
 

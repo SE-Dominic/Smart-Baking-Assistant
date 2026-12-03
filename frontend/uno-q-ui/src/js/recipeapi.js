@@ -3,8 +3,7 @@ const BASE = "https://www.themealdb.com/api/json/v1/1";
 //free api used at http://themealdb.com 
 const recipeApi = new RecipeApiService(BASE);
 
-
-export function getPopularRecipes() {
+export function getPopularRecipes() { //called in Dashboard.jsx
     return recipeApi.getPopularRecipes();
 }
 
