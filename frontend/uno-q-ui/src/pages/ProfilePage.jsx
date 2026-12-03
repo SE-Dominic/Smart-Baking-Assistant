@@ -13,7 +13,7 @@ const profileDetails = [
     ["Member since", user.memberSince],
 ];
 
-function FavoriteRecipePlaceholders() { //temporary placeholder until databaes implementation
+function FavoriteRecipePlaceholders() { //temporary placeholder until database implementation
     return (
         <div
             className="profile-favorite-grid"
