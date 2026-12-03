@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "./RecipePage.css";
-import CookbookShelf from "./CookbookShelf_Seamless.jsx";
+import CookbookShelf from "../CookbookShelf_Seamless.jsx";
 // pictures for recipe category page
 const categories = [
   {
