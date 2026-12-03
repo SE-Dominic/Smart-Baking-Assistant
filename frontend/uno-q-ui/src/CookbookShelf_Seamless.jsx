@@ -3,30 +3,8 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 
-/*
-  SMART BAKING ASSISTANT — 3D COOKBOOK LIBRARY (cozy + realistic edition)
-
-  What's new compared with the first version:
-  - Real hardcover construction: front board, back board, rounded spine,
-    and a recessed paper block with fine sheet lines (before, the page
-    block was hidden inside the cover, which is why it looked flat).
-  - Covers are painted onto a canvas texture: photo + cloth hinge strip,
-    inset border, cream label with washi tape, hearts and a soft sheen.
-  - Linen cloth texture on the boards, wood grain on the shelf.
-  - Real soft shadows (books cast onto the shelf and onto the wall).
-  - Books now actually sit ON the shelf (they used to float above it).
-  - Shelf is wide enough for all five books, with little brackets.
-  - Cute extras: ribbon bookmarks, a smiling plant, a steaming mug.
-  - Bouncy hover: the book slides out, tilts and gently wiggles.
-
-  Same props as before: <CookbookShelf onSelect={(name) => ...} />
-  Cover images are still read from /public (e.g. /breakfast-cover.jpg).
-*/
-
-// -----------------------------------------------------
-// 1. COOKBOOK COLLECTION
-// -----------------------------------------------------
-
+//3D COOKBOOK LIBRARY
+//COOKBOOK COLLECTION
 const BOOKS = [
   {
     name: "Breakfast",
@@ -63,9 +41,8 @@ const BOOKS = [
     ribbon: "#8FC1B5",
     image: "/desserts-cover.jpg",
   },
-  // ---- Dietary collections (scroll right to find them) ----
-  // If a cover photo is missing from /public, a pastel placeholder
-  // cover is drawn automatically, so nothing breaks.
+  //Dietary collections (scroll right to find them)
+  //If a cover photo is missing from /public, a pastel placeholder
   {
     name: "Diabetes",
     subtitle: "BALANCED & BRIGHT",
@@ -116,9 +93,8 @@ const CORNER_RIGHT = 0.035; // fore-edge corners are soft and cute
 const SERIF =
   '"Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif';
 
-// -----------------------------------------------------
-// 2. SMALL CANVAS HELPERS
-// -----------------------------------------------------
+
+// SMALL CANVAS HELPERS
 
 function makeCanvas(w, h) {
   const canvas = document.createElement("canvas");
@@ -132,31 +108,30 @@ function rand(min, max) {
 }
 
 // Rounded rectangle with different radii on the left and right sides.
-function roundRect(g, x, y, w, h, rl, rr) {
+function roundRect(g, x, y, width, height, radiusLeft, radiusRight) {
   g.beginPath();
-  g.moveTo(x + rl, y);
-  g.lineTo(x + w - rr, y);
-  g.arcTo(x + w, y, x + w, y + rr, rr);
-  g.lineTo(x + w, y + h - rr);
-  g.arcTo(x + w, y + h, x + w - rr, y + h, rr);
-  g.lineTo(x + rl, y + h);
-  g.arcTo(x, y + h, x, y + h - rl, rl);
-  g.lineTo(x, y + rl);
-  g.arcTo(x, y, x + rl, y, rl);
+  g.moveTo(x + radiusLeft, y);
+  g.lineTo(x + width - radiusRight, y);
+  g.arcTo(x + width, y, x + width, y + radiusRight, radiusRight);
+  g.lineTo(x + width, y + height - radiusRight);
+  g.arcTo(x + width, y + height, x + width - radiusRight, y + height, radiusRight);
+  g.lineTo(x + radiusLeft, y + height);
+  g.arcTo(x, y + height, x, y + height - radiusLeft, radiusLeft);
+  g.lineTo(x, y + radiusLeft);
+  g.arcTo(x, y, x + radiusLeft, y, radiusLeft);
   g.closePath();
 }
 
-function heartPath(g, cx, cy, s) {
+//traces heart shape on canvas
+function heartPath(g, cx, cy, scaleFactor) {
   g.beginPath();
   g.moveTo(cx, cy + s * 0.9);
-  g.bezierCurveTo(cx - s * 1.5, cy - s * 0.1, cx - s * 0.6, cy - s * 1.1, cx, cy - s * 0.35);
-  g.bezierCurveTo(cx + s * 0.6, cy - s * 1.1, cx + s * 1.5, cy - s * 0.1, cx, cy + s * 0.9);
+  g.bezierCurveTo(cx - scaleFactor * 1.5, cy - scaleFactor * 0.1, cx - scaleFactor * 0.6, cy - scaleFactor * 1.1, cx, cy - scaleFactor * 0.35);
+  g.bezierCurveTo(cx + scaleFactor * 0.6, cy - scaleFactor * 1.1, cx + scaleFactor * 1.5, cy - scaleFactor * 0.1, cx, cy + scaleFactor * 0.9);
   g.closePath();
 }
 
-// -----------------------------------------------------
-// 3. SHARED PROCEDURAL TEXTURES (created once)
-// -----------------------------------------------------
+// SHARED PROCEDURAL TEXTURES (created once)
 
 let linenTexture;
 function getLinenTexture() {
@@ -277,10 +252,7 @@ function getWoodTexture() {
   return tex;
 }
 
-// -----------------------------------------------------
-// 4. COVER ARTWORK (photo + label painted onto a canvas)
-// -----------------------------------------------------
-
+// COVER ARTWORK (photo + label painted onto a canvas)
 function drawCoverTexture(book, img) {
   const W = 1024;
   const H = Math.round((W * BOOK_HEIGHT) / BOOK_WIDTH);
@@ -468,9 +440,9 @@ function CoverFace({ book }) {
   );
 }
 
-// -----------------------------------------------------
-// 5. HARDCOVER BOOK
-// -----------------------------------------------------
+
+//HARDCOVER BOOK
+
 
 // Cover board with softly rounded fore-edge corners and a tiny bevel.
 function makeBoardGeometry() {

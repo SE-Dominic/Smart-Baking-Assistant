@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 import "./Dashboard.css";
-import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../recipeapi";
+import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../js/recipeapi.js";
 import ProfileMenu from "./ProfileMenu";
 
 
@@ -241,7 +241,6 @@ export default function DashboardPage() {
                         <Link to="/contact">Contact</Link>
                     </li>
                 </ul>
-
 
                 <ProfileMenu />
             </nav>

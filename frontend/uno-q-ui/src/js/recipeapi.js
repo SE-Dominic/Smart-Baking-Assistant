@@ -1,37 +1,18 @@
+import RecipeApiService from "./recipeApiService.js";
 const BASE = "https://www.themealdb.com/api/json/v1/1";
-//makes api call to get recipes from www.themealdb.com (free api key)
-export async function getPopularRecipes() {
-    const requests = Array.from({ length: 4 }, async () => {
-        const response = await fetch("https://www.themealdb.com/api/json/v1/1/random.php");
-        if (!response.ok) {
-            throw new Error(`Recipe request failed with status ${response.status}`);
-        }
+//free api used at http://themealdb.com 
+const recipeApi = new RecipeApiService(BASE);
 
-        const data = await response.json();
-        const recipe = data.meals?.[0];
-        if (!recipe) {
-            throw new Error("Recipe API returned no recipe");
-        }
 
-        return recipe;
-    });
-
-    return Promise.all(requests);
+export function getPopularRecipes() {
+    return recipeApi.getPopularRecipes();
 }
 
-export async function getRecipeById(id) {
-    const res = await fetch(`${BASE}/lookup.php?i=${id}`);
-    if (!res.ok) {
-        throw new Error("Recipe lookup failed");
-    }
-    const data = await res.json(); //format to json type
-    const meal = data.meals?.[0];
-    if (!meal) return null;
-    return { id: meal.idMeal, title: meal.strMeal, image: meal.strMealThumb };
+export function getRecipeById(id) {
+    return recipeApi.getRecipeById(id);
 }
 
 const USE_MOCK = true; // set to false once the liked_recipes table exists
-
 // DTO shape for now: { recipeId: string, likedAt: string }
 export async function fetchLikedRecipeDtos(userId, limit = 5) {
     if (USE_MOCK) {
