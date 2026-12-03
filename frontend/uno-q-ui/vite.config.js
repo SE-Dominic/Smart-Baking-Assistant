@@ -10,4 +10,9 @@ export default defineConfig({
       "/ws": { target: "http://localhost:8000", ws: true },
     },
   },
+    test: {
+    environment: "jsdom",
+    globals: true,
+    setupFiles: "./src/setupTests.js",
+  },
 });
