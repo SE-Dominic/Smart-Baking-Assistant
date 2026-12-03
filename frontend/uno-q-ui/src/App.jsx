@@ -51,15 +51,6 @@ export default function App() {
 
   return (
     <HashRouter>
-      <main style={{ padding: 24, fontFamily: "sans-serif" }}>
-        <Routes>
-          <Route path="/" element={<DashboardPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-        </Routes>
-
-      </main>
       <nav style={{
         display: "flex",
         justifyContent: "center",
@@ -74,14 +65,18 @@ export default function App() {
         <Link to="/contact">Contact</Link>
         <Link to="/hardware">UNO Q Test</Link>
       </nav>
-
-      <Routes>
-        <Route path="/" element={<DashboardPage />} />
-        <Route path="/recipes" element={<RecipePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/hardware" element={<HardwarePage />} />
-      </Routes>
+        <main style={{ padding: 24, fontFamily: "sans-serif" }}>
+        
+          <Routes>
+          <Route path="/" element={<DashboardPage />} />
+          <Route path="/recipes" element={<RecipePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/hardware" element={<HardwarePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Routes>
+  
+        </main>
     </HashRouter>
   );
 }

@@ -4,7 +4,6 @@ import { useNavigate, Link } from "react-router-dom";
 
 import "./Dashboard.css";
 import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../recipeapi";
-import { Link } from 'react-router-dom';
 import ProfileMenu from "./ProfileMenu";
 
 
@@ -243,18 +242,6 @@ export default function DashboardPage() {
                     </li>
                 </ul>
 
-                <button
-                    className="profile-button"
-                    type="button"
-                    aria-label="Profile page coming soon"
-                    title="Profile page coming soon"
-                    disabled
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="8" r="3.5" />
-                        <path d="M5.5 20c.5-3.5 2.8-5.5 6.5-5.5s6 2 6.5 5.5" />
-                    </svg>
-                </button>
 
                 <ProfileMenu />
             </nav>
