@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { user } from "../profileData";
+import { user } from "../js/profileData";
 import "./ProfileMenu.css";
 
 export default function ProfileMenu() {

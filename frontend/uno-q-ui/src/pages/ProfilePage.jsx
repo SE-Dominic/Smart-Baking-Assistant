@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import "./Dashboard.css";
 import "./Profile.css";
 import ProfileMenu from "./ProfileMenu";
-import { user } from "../profileData";
+import { user } from "../js/profileData";
 
 const profileDetails = [
     ["Username", user.username],
