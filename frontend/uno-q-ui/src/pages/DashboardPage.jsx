@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 import "./Dashboard.css";
-import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../recipeapi";
+import { getPopularRecipes, getRecipeById, fetchLikedRecipeDtos } from "../js/recipeapi";
 import ProfileMenu from "./ProfileMenu";
 
 

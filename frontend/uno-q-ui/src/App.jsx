@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import RecipePage from "./RecipePage";
+import RecipePage from "./pages/RecipePage";
 import { HashRouter, Routes, Route, Link } from "react-router-dom";
 import DashboardPage from "./pages/DashboardPage";
 import AboutPage from "./pages/AboutPage";
