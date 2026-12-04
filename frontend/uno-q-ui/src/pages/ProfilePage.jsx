@@ -3,6 +3,7 @@ import "./Dashboard.css";
 import "./Profile.css";
 import ProfileMenu from "./ProfileMenu";
 import { user } from "../js/profileData";
+import NavBarComponent from "../components/NavBarComponent";
 
 const profileDetails = [
     ["Username", user.username],
@@ -32,15 +33,7 @@ function FavoriteRecipePlaceholders() { //temporary placeholder until databaes i
 export default function ProfilePage() {
     return (
         <div className="profile-page">
-            <nav className="main-nav-bar" aria-label="Main navigation">
-                <h2>Smart Baking App</h2>
-                <ul>
-                    <li><Link to="/">Recipes</Link></li>
-                    <li><Link to="/about">About</Link></li>
-                    <li><Link to="/contact">Contact</Link></li>
-                </ul>
-                <ProfileMenu />
-            </nav>
+            <NavBarComponent />
 
             <header className="profile-heading">
                 <div className="profile-avatar" aria-hidden="true">

@@ -2,6 +2,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import NavBarComponent from "../components/NavBarComponent";
 
 //3D COOKBOOK LIBRARY
 //COOKBOOK COLLECTION
@@ -125,7 +126,7 @@ function roundRect(g, x, y, width, height, radiusLeft, radiusRight) {
 //traces heart shape on canvas
 function heartPath(g, cx, cy, scaleFactor) {
   g.beginPath();
-  g.moveTo(cx, cy + s * 0.9);
+  g.moveTo(cx, cy + scaleFactor * 0.9);
   g.bezierCurveTo(cx - scaleFactor * 1.5, cy - scaleFactor * 0.1, cx - scaleFactor * 0.6, cy - scaleFactor * 1.1, cx, cy - scaleFactor * 0.35);
   g.bezierCurveTo(cx + scaleFactor * 0.6, cy - scaleFactor * 1.1, cx + scaleFactor * 1.5, cy - scaleFactor * 0.1, cx, cy + scaleFactor * 0.9);
   g.closePath();

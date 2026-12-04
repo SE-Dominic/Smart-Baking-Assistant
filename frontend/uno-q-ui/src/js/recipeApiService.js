@@ -1,5 +1,6 @@
 import ApiService from "./apiServiceBaseClass.js";
 
+//subclass from ApiService (getters, setters)
 class RecipeApiService extends ApiService {
     async getPopularRecipes() { //populate an arrow with 4 api calls for random recipes
         const requests = Array.from({ length: 4 }, async () => {

@@ -8,15 +8,15 @@ class UserDTOFactory {
       id: user.id ?? user._id?.toString(),
       email: user.email,
       username: user.username,
-      fullName: user.fullName ?? user.name ?? '',
+      password: user.password, //need to hash before getting put in
       createdAt: user.createdAt ? new Date(user.createdAt).toISOString() : null,
     });
   }
 
   /* DTO safe to show to other users. */
   static createPublic(user) {
-    const { id, fullName, username } = UserDTOFactory.create(user);
-    return Object.freeze({ id, fullName: fullName || username || '' });
+    const { id, username } = UserDTOFactory.create(user);
+    return Object.freeze({ id, email, username });
   }
 
   /*Convert an array of users to DTOs. */
